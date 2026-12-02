@@ -1,0 +1,5 @@
+[Desktop Entry]
+Type=Application
+Name=Nova server
+Exec=/usr/local/bin/nova-server
+X-GNOME-Autostart-enabled=true

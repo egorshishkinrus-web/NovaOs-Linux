@@ -1,0 +1,26 @@
+name: Build Nova OS ISO
+on:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/lib/android /opt/hostedtoolcache
+          df -h /
+      - name: Build ISO inside Debian
+        run: |
+          docker run --rm --privileged -v "$PWD":/work -w /work debian:bookworm bash -c '
+            set -e
+            apt-get update
+            apt-get install -y live-build debootstrap squashfs-tools xorriso mtools dosfstools \
+              syslinux syslinux-common isolinux grub-pc-bin grub-efi-amd64-bin ca-certificates
+            bash build.sh'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: NovaOS-iso
+          path: NovaOS.iso
+          compression-level: 0

@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Запустить Windows-программу
+Exec=/usr/local/bin/nova-run-exe
+Icon=wine
+Categories=Utility;
+Terminal=false

@@ -1,0 +1,4 @@
+[Default Applications]
+application/x-ms-dos-executable=wine.desktop
+application/x-msdownload=wine.desktop
+application/vnd.microsoft.portable-executable=wine.desktop

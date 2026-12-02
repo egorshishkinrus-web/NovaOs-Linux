@@ -1,0 +1,175 @@
+{
+ "apps": [
+  {
+   "id": "browser",
+   "name": "Браузер",
+   "color": "#0a84ff",
+   "cmd": [
+    "firefox-esr"
+   ]
+  },
+  {
+   "id": "chromium",
+   "name": "Chromium",
+   "color": "#5e5ce6",
+   "cmd": [
+    "chromium"
+   ]
+  },
+  {
+   "id": "maps",
+   "name": "Карты",
+   "color": "#30b455",
+   "cmd": [
+    "firefox-esr",
+    "https://www.openstreetmap.org"
+   ]
+  },
+  {
+   "id": "player",
+   "name": "Плеер",
+   "color": "#ff453a",
+   "cmd": [
+    "vlc"
+   ]
+  },
+  {
+   "id": "photos",
+   "name": "Фото",
+   "color": "#bf5af2",
+   "cmd": [
+    "ristretto"
+   ]
+  },
+  {
+   "id": "docs",
+   "name": "Документы",
+   "color": "#2b6cd8",
+   "cmd": [
+    "libreoffice",
+    "--writer"
+   ]
+  },
+  {
+   "id": "sheets",
+   "name": "Таблицы",
+   "color": "#27a844",
+   "cmd": [
+    "libreoffice",
+    "--calc"
+   ]
+  },
+  {
+   "id": "boards",
+   "name": "Доски",
+   "color": "#ff9f0a",
+   "cmd": [
+    "/usr/local/bin/nova-boards"
+   ]
+  },
+  {
+   "id": "pdf",
+   "name": "PDF",
+   "color": "#e0354f",
+   "cmd": [
+    "evince"
+   ]
+  },
+  {
+   "id": "notepad",
+   "name": "Блокнот",
+   "color": "#f2784b",
+   "cmd": [
+    "mousepad"
+   ]
+  },
+  {
+   "id": "calc",
+   "name": "Калькулятор",
+   "color": "#636366",
+   "cmd": [
+    "galculator"
+   ]
+  },
+  {
+   "id": "paint",
+   "name": "Рисование",
+   "color": "#ff375f",
+   "cmd": [
+    "pinta"
+   ]
+  },
+  {
+   "id": "explorer",
+   "name": "Проводник",
+   "color": "#32a0ef",
+   "cmd": [
+    "thunar"
+   ]
+  },
+  {
+   "id": "settings",
+   "name": "Параметры",
+   "color": "#8e8e93",
+   "cmd": [
+    "xfce4-settings-manager"
+   ]
+  },
+  {
+   "id": "terminal",
+   "name": "Терминал",
+   "color": "#2c2c2e",
+   "cmd": [
+    "xfce4-terminal"
+   ]
+  },
+  {
+   "id": "tasks",
+   "name": "Мониторинг",
+   "color": "#00a3a3",
+   "cmd": [
+    "xfce4-taskmanager"
+   ]
+  },
+  {
+   "id": "network",
+   "name": "Сеть",
+   "color": "#0a84ff",
+   "cmd": [
+    "nm-connection-editor"
+   ]
+  },
+  {
+   "id": "sound",
+   "name": "Звук",
+   "color": "#5856d6",
+   "cmd": [
+    "pavucontrol"
+   ]
+  },
+  {
+   "id": "shot",
+   "name": "Снимок",
+   "color": "#a2845e",
+   "cmd": [
+    "xfce4-screenshooter"
+   ]
+  },
+  {
+   "id": "exe",
+   "name": "Windows-программы",
+   "color": "#0050ef",
+   "cmd": [
+    "/usr/local/bin/nova-run-exe"
+   ]
+  },
+  {
+   "id": "disccheck",
+   "name": "Проверка диска",
+   "color": "#1e7145",
+   "cmd": [
+    "/usr/local/bin/nova-disccheck"
+   ]
+  }
+ ]
+}

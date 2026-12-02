@@ -1,0 +1,10 @@
+#!/bin/bash
+# Показывает Launchpad (сетку приложений в стиле macOS)
+/usr/local/bin/nova-server
+if wmctrl -l | grep -q "Nova Launchpad"; then
+    wmctrl -a "Nova Launchpad"
+else
+    nohup chromium --kiosk --app=http://127.0.0.1:8765/ --user-data-dir="$HOME/.cache/nova-launchpad" \
+        --no-first-run --noerrdialogs --disable-infobars --disable-translate --password-store=basic --lang=ru \
+        >/dev/null 2>&1 &
+fi

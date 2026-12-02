@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Проверка диска
+Exec=/usr/local/bin/nova-disccheck
+Icon=media-optical
+Categories=Utility;
+Terminal=false

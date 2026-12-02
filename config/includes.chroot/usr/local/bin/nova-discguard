@@ -1,0 +1,19 @@
+#!/bin/bash
+# Быстрая проверка подлинности диска при входе в систему
+M=/run/live/medium
+[ -d "$M" ] || exit 0              # запуск не с диска - проверять нечего
+sleep 8
+ok=1
+sq="$M/live/filesystem.squashfs"
+[ -f "$sq" ] || ok=0
+if [ -f "$M/live/filesystem.size" ]; then
+    [ "$(stat -c%s "$sq" 2>/dev/null)" = "$(tr -d '[:space:]' < "$M/live/filesystem.size")" ] || ok=0
+fi
+if [ -f "$M/md5sum.txt" ]; then
+    (cd "$M" && grep -E '(vmlinuz|initrd)' md5sum.txt | md5sum -c --quiet >/dev/null 2>&1) || ok=0
+fi
+if [ $ok = 1 ]; then
+    notify-send -i media-optical "Nova OS" "Диск подлинный: системные файлы в порядке"
+else
+    zenity --warning --no-wrap --title="Nova OS" --text="Диск не прошёл проверку подлинности.\nВозможно, он повреждён или записан с ошибкой.\nЗапустите «Проверка диска» для полной проверки."
+fi

@@ -1,0 +1,8 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Параметры
+Exec=xfce4-settings-manager
+Icon=preferences-system
+Terminal=false
+StartupNotify=true

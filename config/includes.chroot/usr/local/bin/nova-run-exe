@@ -1,0 +1,9 @@
+#!/bin/bash
+# Выбрать и запустить программу Windows (.exe / .msi) через Wine
+f=$(zenity --file-selection --title="Выберите программу Windows (.exe)" \
+    --file-filter="Программы Windows | *.exe *.EXE *.msi *.MSI *.bat *.BAT" --filename="$HOME/")
+[ -n "$f" ] || exit 0
+if [ ! -d "$HOME/.wine" ]; then
+    zenity --info --timeout=5 --no-wrap --text="Первый запуск: Wine готовит окружение Windows.\nЭто займёт около минуты." &
+fi
+exec wine start /unix "$f"

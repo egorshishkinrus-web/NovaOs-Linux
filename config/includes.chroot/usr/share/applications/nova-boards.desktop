@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Доски и таблицы
+Exec=/usr/local/bin/nova-boards
+Icon=nova-boards
+Categories=Utility;
+Terminal=false

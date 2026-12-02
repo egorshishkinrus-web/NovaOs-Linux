@@ -1,0 +1,8 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Браузер
+Exec=firefox-esr
+Icon=firefox-esr
+Terminal=false
+StartupNotify=true

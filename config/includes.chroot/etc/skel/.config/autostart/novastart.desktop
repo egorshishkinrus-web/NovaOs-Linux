@@ -1,0 +1,5 @@
+[Desktop Entry]
+Type=Application
+Name=NovaOS Start
+Exec=/usr/local/bin/novastart
+X-GNOME-Autostart-enabled=true

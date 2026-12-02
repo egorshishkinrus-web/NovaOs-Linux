@@ -1,0 +1,5 @@
+[Desktop Entry]
+Type=Application
+Name=Nova discguard
+Exec=/usr/local/bin/nova-discguard
+X-GNOME-Autostart-enabled=true

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Доски и таблицы</title>
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root { color-scheme: light; --acc: #0a84ff; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body { font-family: "Inter", "Noto Sans", "DejaVu Sans", sans-serif; background: #f2f2f7; color: #1c1c1e; display: flex; flex-direction: column; }
+  header { display: flex; align-items: center; gap: 16px; padding: 12px 18px; background: #fff; border-bottom: 1px solid #d8d8de; }
+  h1 { font-size: 17px; font-weight: 600; margin-right: auto; }
+  .seg { display: flex; background: #e5e5ea; border-radius: 9px; padding: 2px; }
+  .seg button { border: 0; background: none; padding: 6px 18px; border-radius: 7px; font-size: 14px; cursor: pointer; font-family: inherit; }
+  .seg button.on { background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.18); }
+  #status { font-size: 12px; color: #6e6e73; }
+  main { flex: 1; min-height: 0; overflow: auto; padding: 18px; }
+  .board { display: flex; gap: 14px; align-items: flex-start; height: 100%; }
+  .col { width: 270px; flex: none; background: #e9e9ee; border-radius: 12px; padding: 10px; max-height: 100%; display: flex; flex-direction: column; }
+  .col.over { outline: 2px dashed var(--acc); }
+  .col h3 { font-size: 14px; font-weight: 600; padding: 2px 4px 8px; outline: none; }
+  .cards { overflow-y: auto; display: flex; flex-direction: column; gap: 8px; min-height: 24px; }
+  .card { background: #fff; border-radius: 9px; padding: 10px 12px; font-size: 14px; box-shadow: 0 1px 2px rgba(0,0,0,.12); cursor: grab; display: flex; gap: 8px; align-items: flex-start; }
+  .card span { flex: 1; word-break: break-word; outline: none; }
+  .card button { border: 0; background: none; color: #999; font-size: 16px; cursor: pointer; line-height: 1; }
+  .card button:hover { color: #ff3b30; }
+  .add { display: flex; gap: 6px; margin-top: 10px; }
+  .add input { flex: 1; min-width: 0; height: 32px; border: 1px solid #d0d0d6; border-radius: 8px; padding: 0 10px; font-size: 13px; outline: none; }
+  .btn { height: 32px; padding: 0 14px; border: 0; border-radius: 8px; background: var(--acc); color: #fff; font-size: 13px; cursor: pointer; font-family: inherit; }
+  .btn.gray { background: #e0e0e6; color: #1c1c1e; }
+  .newcol { width: 200px; flex: none; }
+  .tools { display: flex; gap: 8px; margin-bottom: 12px; }
+  table { border-collapse: collapse; background: #fff; font-size: 14px; }
+  th, td { border: 1px solid #d6d6dc; min-width: 110px; height: 32px; padding: 0 8px; }
+  th { background: #f0f0f5; font-weight: 500; color: #666; }
+  td { outline: none; } td:focus { outline: 2px solid var(--acc); outline-offset: -2px; }
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Доски и таблицы</h1>
+  <div class="seg"><button id="tabB" class="on">Доска</button><button id="tabT">Таблица</button></div>
+  <span id="status"></span>
+</header>
+<main>
+  <div id="board" class="board"></div>
+  <div id="table" class="hidden">
+    <div class="tools"><button class="btn gray" id="addRow">+ Строка</button><button class="btn gray" id="addCol">+ Столбец</button><button class="btn gray" id="csv">Скачать CSV</button></div>
+    <div style="overflow:auto"><table id="grid"></table></div>
+  </div>
+</main>
+<script>
+const $ = s => document.querySelector(s);
+const NAME = 'boards';
+let state = null;
+const uid = () => Math.random().toString(36).slice(2, 9);
+const defaults = () => ({
+  cols: [{ id: uid(), title: 'Сделать', cards: [{ id: uid(), text: 'Первая задача' }] }, { id: uid(), title: 'В работе', cards: [] }, { id: uid(), title: 'Готово', cards: [] }],
+  rows: [['Название', 'Количество', 'Цена'], ['', '', ''], ['', '', ''], ['', '', ''], ['', '', '']]
+});
+
+/* ---------- сохранение: на диск через сервер, запасной вариант - память браузера ---------- */
+let saveT = null;
+function setStatus(t) { $('#status').textContent = t; }
+function save() {
+  setStatus('Сохранение…'); clearTimeout(saveT);
+  saveT = setTimeout(async () => {
+    const body = JSON.stringify(state);
+    try { localStorage.setItem(NAME, body); } catch (e) {}
+    try {
+      const r = await fetch('/api/data/' + NAME, { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Nova': '1' }, body });
+      setStatus(r.ok ? 'Сохранено на диск' : 'Ошибка сохранения');
+    } catch (e) { setStatus('Сохранено только в браузере'); }
+  }, 400);
+}
+async function load() {
+  try { const r = await fetch('/api/data/' + NAME); const d = await r.json(); if (d && d.cols && d.rows) return d; } catch (e) {}
+  try { const d = JSON.parse(localStorage.getItem(NAME) || 'null'); if (d && d.cols && d.rows) return d; } catch (e) {}
+  return defaults();
+}
+
+/* ---------- доска ---------- */
+let dragId = null;
+function renderBoard() {
+  const box = $('#board'); box.innerHTML = '';
+  state.cols.forEach(col => {
+    const c = document.createElement('div'); c.className = 'col';
+    c.innerHTML = '<h3 contenteditable="true" spellcheck="false"></h3><div class="cards"></div><div class="add"><input placeholder="Новая карточка"><button class="btn">+</button></div>';
+    const h = c.querySelector('h3'); h.textContent = col.title;
+    h.onblur = () => { col.title = h.textContent.trim() || 'Без названия'; save(); };
+    h.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); h.blur(); } };
+    const list = c.querySelector('.cards');
+    col.cards.forEach(card => {
+      const d = document.createElement('div'); d.className = 'card'; d.draggable = true;
+      d.innerHTML = '<span contenteditable="true" spellcheck="false"></span><button title="Удалить">×</button>';
+      const sp = d.querySelector('span'); sp.textContent = card.text;
+      sp.onblur = () => { card.text = sp.textContent; save(); };
+      d.querySelector('button').onclick = () => { col.cards = col.cards.filter(x => x.id !== card.id); save(); renderBoard(); };
+      d.ondragstart = e => { dragId = card.id; e.dataTransfer.setData('text/plain', card.id); };
+      list.appendChild(d);
+    });
+    c.ondragover = e => { e.preventDefault(); c.classList.add('over'); };
+    c.ondragleave = () => c.classList.remove('over');
+    c.ondrop = e => {
+      e.preventDefault(); c.classList.remove('over');
+      let card = null;
+      state.cols.forEach(k => { const i = k.cards.findIndex(x => x.id === dragId); if (i >= 0) card = k.cards.splice(i, 1)[0]; });
+      if (card) { col.cards.push(card); save(); renderBoard(); }
+    };
+    const inp = c.querySelector('input');
+    const add = () => { const t = inp.value.trim(); if (!t) return; col.cards.push({ id: uid(), text: t }); save(); renderBoard(); };
+    c.querySelector('.btn').onclick = add; inp.onkeydown = e => { if (e.key === 'Enter') add(); };
+    box.appendChild(c);
+  });
+  const n = document.createElement('div'); n.className = 'newcol';
+  n.innerHTML = '<button class="btn gray" style="width:100%">+ Колонка</button>';
+  n.querySelector('button').onclick = () => { state.cols.push({ id: uid(), title: 'Новая колонка', cards: [] }); save(); renderBoard(); };
+  box.appendChild(n);
+}
+
+/* ---------- таблица ---------- */
+const colName = i => String.fromCharCode(65 + i % 26) + (i >= 26 ? Math.floor(i / 26) : '');
+function renderTable() {
+  const g = $('#grid'); const w = Math.max(...state.rows.map(r => r.length));
+  let h = '<tr><th></th>' + Array.from({ length: w }, (_, i) => '<th>' + colName(i) + '</th>').join('') + '</tr>';
+  state.rows.forEach((r, y) => {
+    h += '<tr><th>' + (y + 1) + '</th>';
+    for (let x = 0; x < w; x++) h += '<td contenteditable="true" data-y="' + y + '" data-x="' + x + '"></td>';
+    h += '</tr>';
+  });
+  g.innerHTML = h;
+  g.querySelectorAll('td').forEach(td => {
+    td.textContent = state.rows[+td.dataset.y][+td.dataset.x] || '';
+    td.oninput = () => { state.rows[+td.dataset.y][+td.dataset.x] = td.textContent; save(); };
+  });
+}
+$('#addRow').onclick = () => { const w = Math.max(...state.rows.map(r => r.length)); state.rows.push(Array(w).fill('')); save(); renderTable(); };
+$('#addCol').onclick = () => { state.rows.forEach(r => r.push('')); save(); renderTable(); };
+$('#csv').onclick = () => {
+  const csv = state.rows.map(r => r.map(c => '"' + String(c).replace(/"/g, '""') + '"').join(';')).join('\r\n');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + csv], { type: 'text/csv' })); a.download = 'таблица.csv'; a.click();
+};
+
+/* ---------- вкладки ---------- */
+function tab(t) {
+  $('#tabB').classList.toggle('on', t === 'b'); $('#tabT').classList.toggle('on', t === 't');
+  $('#board').classList.toggle('hidden', t !== 'b'); $('#table').classList.toggle('hidden', t !== 't');
+}
+$('#tabB').onclick = () => tab('b'); $('#tabT').onclick = () => tab('t');
+
+load().then(d => { state = d; renderBoard(); renderTable(); tab('b'); setStatus('Готово'); });
+</script>
+</body>
+</html>

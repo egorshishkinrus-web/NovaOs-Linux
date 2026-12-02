@@ -1,0 +1,5 @@
+#!/bin/bash
+# Доски и таблицы (данные лежат в ~/NovaData)
+/usr/local/bin/nova-server
+exec chromium --app=http://127.0.0.1:8765/boards.html --user-data-dir="$HOME/.cache/nova-boards" \
+    --window-size=1100,720 --no-first-run --noerrdialogs --disable-translate --password-store=basic --lang=ru

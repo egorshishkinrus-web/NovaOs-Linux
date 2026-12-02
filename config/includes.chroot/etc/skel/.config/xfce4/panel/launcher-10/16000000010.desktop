@@ -1,0 +1,8 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Launchpad
+Exec=/usr/local/bin/nova-launchpad
+Icon=nova-launchpad
+Terminal=false
+StartupNotify=true

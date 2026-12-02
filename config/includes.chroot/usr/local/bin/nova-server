@@ -1,0 +1,7 @@
+#!/bin/bash
+# Запускает локальный сервер Nova OS, если он ещё не работает
+PORT=8765
+up() { (echo > /dev/tcp/127.0.0.1/$PORT) 2>/dev/null; }
+up && exit 0
+python3 /usr/local/share/novastart/server.py >>/tmp/nova-server.log 2>&1 &
+for i in $(seq 1 50); do up && exit 0; sleep 0.2; done

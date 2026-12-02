@@ -1,0 +1,61 @@
+# --- система и рабочий стол ---
+xorg
+lightdm
+lightdm-gtk-greeter
+xfce4
+xfce4-terminal
+xfce4-screenshooter
+xfce4-taskmanager
+xfce4-pulseaudio-plugin
+thunar-volman
+gvfs
+gvfs-backends
+udisks2
+policykit-1-gnome
+wmctrl
+xdotool
+zenity
+python3
+curl
+# --- сеть и звук ---
+network-manager
+network-manager-gnome
+pipewire
+pipewire-pulse
+wireplumber
+pavucontrol
+# --- приложения ---
+firefox-esr
+firefox-esr-l10n-ru
+chromium
+chromium-l10n
+vlc
+mousepad
+galculator
+pinta
+ristretto
+evince
+file-roller
+libreoffice-writer
+libreoffice-calc
+libreoffice-l10n-ru
+hunspell-ru
+# --- запуск Windows-программ (.exe) ---
+wine
+wine64
+libwine
+fonts-wine
+winetricks
+cabextract
+# --- вид, шрифты, язык ---
+fonts-noto
+fonts-noto-color-emoji
+fonts-liberation
+fonts-dejavu
+locales
+console-setup
+libnotify-bin
+xfce4-notifyd
+arc-theme
+papirus-icon-theme
+xfce4-whiskermenu-plugin

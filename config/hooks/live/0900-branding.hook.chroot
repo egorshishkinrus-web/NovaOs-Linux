@@ -1,0 +1,8 @@
+#!/bin/sh
+set -e
+chmod +x /usr/local/bin/* 2>/dev/null || true
+sed -i 's/^PRETTY_NAME=.*/PRETTY_NAME="Nova OS"/; s/^NAME=.*/NAME="Nova OS"/' /etc/os-release || true
+echo "NOVAOS_VERSION=\"0.2\"" >> /etc/os-release
+echo "Nova OS" > /etc/issue
+echo "Nova OS" > /etc/issue.net
+update-desktop-database 2>/dev/null || true

@@ -1,0 +1,17 @@
+#!/bin/bash
+# Первая настройка внешнего вида (один раз на сеанс)
+[ -e "$HOME/.config/nova-first-run" ] && exit 0
+sleep 4
+x() { xfconf-query -c "$1" -p "$2" -n -t "$3" -s "$4" 2>/dev/null; }
+x xsettings /Net/ThemeName string Arc
+x xsettings /Net/IconThemeName string Papirus
+x xfwm4 /general/theme string Arc
+x xfwm4 /general/button_layout string "CHM|"
+x xfwm4 /general/title_alignment string center
+x xfwm4 /general/use_compositing bool true
+x xfce4-keyboard-shortcuts /commands/custom/Super_L string /usr/local/bin/nova-launchpad
+x xfce4-keyboard-shortcuts "/commands/custom/<Primary>Escape" string /usr/local/bin/nova-launchpad
+for p in $(xfconf-query -c xfce4-desktop -l 2>/dev/null | grep -E 'last-image$'); do
+    xfconf-query -c xfce4-desktop -p "$p" -s /usr/share/backgrounds/nova/nova.png 2>/dev/null
+done
+touch "$HOME/.config/nova-first-run"
